@@ -1,0 +1,108 @@
+Productos API RESTful con Mongoose y Express
+
+Este proyecto implementa una API RESTful utilizando Node.js, Express y Mongoose. Proporciona operaciones completas de creación, consulta, actualización y eliminación (CRUD) para la entidad Producto, con persistencia en una base de datos MongoDB.
+
+Requisitos del Entorno
+
+Para ejecutar el proyecto correctamente, se requiere contar con:
+
+Node.js versión 16 o superior.
+
+npm como gestor de paquetes.
+
+Una instancia de MongoDB, ya sea local o en la nube (por ejemplo, MongoDB Atlas).
+
+Git para el control de versiones y la clonación del repositorio.
+
+Instalación y Configuración Inicial
+
+A continuación se describen los pasos necesarios para poner en marcha la API en un entorno local de desarrollo.
+
+1. Clonar el repositorio
+
+Ejecuta los siguientes comandos en tu terminal:
+
+git clone [URL_DE_TU_REPOSITORIO]
+cd productos-api
+
+2. Instalar las dependencias del proyecto
+
+Instala los paquetes necesarios mediante:
+
+npm install
+
+3. Configurar la conexión a MongoDB
+
+La cadena de conexión debe especificarse en el archivo src/config/db.js.
+
+Para un entorno local, la configuración recomendada es la siguiente:
+
+const MONGO_URI = 'mongodb://localhost:27017/productos_api_local';
+
+
+Si utilizas MongoDB Atlas, reemplaza la cadena por:
+
+const MONGO_URI = 'mongodb+srv://<user>:<password>@<cluster>.mongodb.net/<db_name>?retryWrites=true&w=majority';
+
+
+Sustituye los valores entre corchetes por tus credenciales reales.
+
+4. Ejecución de la aplicación
+
+La API puede ejecutarse en modo desarrollo o en modo producción.
+
+Para iniciar el servidor con reinicio automático al detectar cambios, utiliza:
+
+npm run dev
+
+
+Para ejecución estándar en producción, utiliza:
+
+npm start
+
+
+Al iniciar el servidor, deberías visualizar mensajes que confirmen la conexión a MongoDB y el puerto en el que la API está escuchando solicitudes.
+
+Endpoints y Ejemplos de Uso
+
+La ruta base de la API es:
+
+http://localhost:3000/api/productos
+
+
+Las pruebas pueden realizarse utilizando herramientas como Postman o mediante curl. En el caso de CMD en Windows, recuerda escapar las comillas dobles con una barra invertida (\) dentro del parámetro -d.
+
+Crear un producto (POST)
+
+Envia una solicitud POST para registrar un nuevo producto:
+
+curl -X POST http://localhost:3000/api/productos \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Teclado Mecánico", "price":75.00}'
+
+
+Ejemplo equivalente para CMD de Windows:
+
+curl -X POST http://localhost:3000/api/productos -H "Content-Type: application/json" -d "{\"name\":\"Teclado Mecánico\", \"price\":75.00}"
+
+Listar todos los productos (GET)
+curl http://localhost:3000/api/productos
+
+Consultar un producto por ID (GET)
+curl http://localhost:3000/api/productos/<ID_DEL_PRODUCTO>
+
+
+Reemplaza <ID_DEL_PRODUCTO> por un identificador válido de MongoDB.
+
+Actualizar un producto (PUT)
+curl -X PUT http://localhost:3000/api/productos/<ID_DEL_PRODUCTO> \
+  -H "Content-Type: application/json" \
+  -d '{"price":90.00}'
+
+
+Ejemplo para CMD de Windows:
+
+curl -X PUT http://localhost:3000/api/productos/<ID_DEL_PRODUCTO> -H "Content-Type: application/json" -d "{\"price\":90.00}"
+
+Eliminar un producto (DELETE)
+curl -X DELETE http://localhost:3000/api/productos/<ID_DEL_PRODUCTO>
